@@ -4,9 +4,9 @@ import { createSeoMetadata } from "@/seo/createSeoMetadata";
 
 export const metadata = createSeoMetadata({
   title: "Calendario",
-  subtitle: "Consulta le disponibilità delle lezioni di Pilates Reformer.",
+  subtitle: "Consulta le disponibilità delle lezioni di Pilates di gruppo.",
   excerpt:
-    "Consulta il calendario delle lezioni di Pilates Reformer e chiama lo studio per riservare un posto.",
+    "Consulta il calendario delle lezioni di Pilates di gruppo e chiama lo studio per riservare un posto.",
   path: "/calendario",
 });
 

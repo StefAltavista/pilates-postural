@@ -107,7 +107,11 @@ export function ReadOnlyCalendar() {
         sx={{
           display: "grid",
           gap: { xs: 1, sm: 2 },
-          gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))" },
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            sm: "repeat(2, minmax(0, 1fr))",
+            lg: "minmax(0, 4fr) minmax(0, 1fr)",
+          },
         }}
       >
         <Box sx={{ minWidth: 0 }}>
@@ -182,7 +186,10 @@ export function ReadOnlyCalendar() {
                 {dateFormatter.format(new Date(`${selectedDay}T00:00:00Z`))}
               </Typography>
               {selectedSlots.length > 0 ? (
-                <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1 }}>
+                <Stack
+                  direction={{ xs: "row", lg: "column" }}
+                  sx={{ alignItems: { lg: "flex-start" }, flexWrap: { xs: "wrap", lg: "nowrap" }, gap: 1 }}
+                >
                   {selectedSlots.map((slot) => (
                     <Box key={slot} sx={{ border: 1, borderColor: "primary.main", borderRadius: 2, color: "primary.main", px: 1.5, py: 1 }}>
                       <Typography variant="body1">{timeFormatter.format(new Date(slot))}</Typography>

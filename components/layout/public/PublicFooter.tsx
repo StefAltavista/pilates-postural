@@ -16,16 +16,16 @@ const legalLinks = [
 ];
 
 const footerLinkSx = {
-  color: "text.primary",
+  color: "surfaceAlt.light",
   display: "inline-flex",
   textDecoration: "none",
   textUnderlineOffset: "0.22em",
   width: "fit-content",
-  "&:hover": { color: "primary.dark", textDecoration: "underline" },
+  "&:hover": { textDecoration: "underline" },
   "&:focus-visible": {
     borderRadius: 0.5,
     outline: "2px solid",
-    outlineColor: "primary.main",
+    outlineColor: "surfaceAlt.light",
     outlineOffset: 4,
   },
 };
@@ -38,10 +38,10 @@ export function PublicFooter() {
     <Box
       component="footer"
       sx={{
-        bgcolor: "surfaceAlt.light",
-        color: "text.primary",
+        bgcolor: "background.paper",
+        color: "surfaceAlt.light",
         pb: { xs: 6, md: 8 },
-        pt: { xs: 8, md: 12 },
+        pt: { xs: 3, md: 12 },
       }}
     >
       <AppContainer>
@@ -77,7 +77,7 @@ export function PublicFooter() {
                 "&:focus-visible": {
                   borderRadius: 1,
                   outline: "2px solid ",
-                  outlineColor: "primary.main",
+                  outlineColor: "surfaceAlt.light",
                   outlineOffset: 5,
                 },
               }}
@@ -88,6 +88,7 @@ export function PublicFooter() {
                 fill
                 sizes="248px"
                 style={{
+                  filter: "brightness(0) invert(1)",
                   objectFit: "contain",
                   objectPosition: "center",
                 }}
@@ -101,13 +102,10 @@ export function PublicFooter() {
             spacing={2.5}
             sx={{
               alignItems: "center",
-              borderLeft: { xs: "none", md: "2px solid white" },
-              borderTop: { md: "none", xs: "2px solid white" },
-
+              borderLeft: { xs: "none", md: "1px solid rgba(238, 250, 249, 0.24)" },
               pb: { xs: true ? 5 : 0, md: 0 },
               px: { md: 4, lg: 6 },
               textAlign: "center",
-              pt: { xs: 7, md: 0 },
             }}
           >
             {publicNavigation.map((item) => (
@@ -124,8 +122,8 @@ export function PublicFooter() {
               spacing={3.25}
               sx={{
                 alignItems: "center",
-                borderLeft: { xs: "none", md: "2px solid white" },
-                borderTop: { md: "none", xs: "2px solid white" },
+                borderLeft: { xs: "none", md: "1px solid rgba(238, 250, 249, 0.24)" },
+                borderTop: { md: "none", xs: "1px solid rgba(238, 250, 249, 0.24)" },
                 px: { md: 4, lg: 6 },
                 textAlign: "center",
                 pt: { xs: 7, md: 0 },

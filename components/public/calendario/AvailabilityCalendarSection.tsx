@@ -10,7 +10,8 @@ export function AvailabilityCalendarSection() {
         borderRadius: 3,
         bgcolor: "surface.light",
         overflow: "hidden",
-        width: "100%",
+        width: { xs: "100%", lg: "60%" },
+        mx: "auto",
       }}
     >
       <ReadOnlyCalendar />

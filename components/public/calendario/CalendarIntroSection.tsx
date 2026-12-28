@@ -12,14 +12,14 @@ export function CalendarIntroSection() {
         </Box>
         <Stack spacing={{ xs: 1.5, sm: 2 }} sx={{ alignItems: "center" }}>
           <Typography component="h1" variant="primaryTitle">
-            Calendario delle lezioni di Pilates Reformer.
+            Calendario delle lezioni di Pilates di gruppo.
           </Typography>
         </Stack>
       </Stack>
       <Typography color="text.secondary" variant="secondarySubtitle">
-        Consulta i giorni e gli orari disponibili. Per riservare un posto in una
-        lezione del calendario, chiamaci al +39 349 174 7713: saremo felici di
-        aiutarti.
+        Gli orari del calendario sono per le lezioni di Pilates di gruppo.
+        Consulta le disponibilità e chiamaci al +39 349 174 7713 per riservare
+        un posto: saremo felici di aiutarti.
       </Typography>
     </Stack>
   );
