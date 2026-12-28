@@ -72,15 +72,14 @@ Specific implementation:
 
 ### SEO, Legal, And Consent
 
-Short description: Pages use shared metadata helpers, legal pages render simple
-Markdown-like policy files, and Google Maps is blocked until the visitor consents.
+Short description: Pages use shared metadata helpers, legal content is written
+directly in its route pages, and Google Maps is blocked until the visitor consents.
 
 Specific implementation:
 
 - Site config: `seo/site.config.ts`.
 - Metadata helpers: `createSeoMetadata` and `createPostSeoMetadata` in `seo/createSeoMetadata.ts`.
-- Policy file loading: `getPolicyContent` in `lib/policies/getPolicyContent.ts`.
-- Policy rendering: `components/public/policies/PolicyDocument.tsx`.
+- Legal content: `app/(public)/privacy-policy/page.tsx`, `app/(public)/cookie-policy/page.tsx`, and `app/(public)/note-legali/page.tsx`.
 - Consent storage: `lib/consent/consentStorage.ts`.
 - Consent hook: `useConsent` in `lib/consent/useConsent.ts`.
 - Cookie UI: `components/cookie/CookieBanner.tsx`.
@@ -96,9 +95,10 @@ Specific implementation:
 | `/news` | All published posts | `app/(public)/news/page.tsx`, `getPublishedPosts`, `NewsPage` |
 | `/category/[slug]` | Published posts in one category | `app/(public)/category/[slug]/page.tsx`, `getPublishedPostsByCategorySlug` |
 | `/[category]/[slug]` | Published post detail | `app/(public)/[category]/[slug]/page.tsx`, `getPublishedPostByPath` |
-| `/privacy-policy` | Privacy policy | `getPolicyContent`, `PolicyDocument` |
-| `/cookie-policy` | Cookie policy | `getPolicyContent`, `PolicyDocument` |
-| `/impressum` | Publisher/business information | `getPolicyContent`, `PolicyDocument` |
+| `/privacy-policy` | Privacy and cookie policy | `app/(public)/privacy-policy/page.tsx` |
+| `/cookie-policy` | Cookie policy | `app/(public)/cookie-policy/page.tsx` |
+| `/note-legali` | Publisher/business information | `app/(public)/note-legali/page.tsx` |
+| `/impressum` | Redirect to `/note-legali` | `next.config.ts` |
 | `/admin` | Admin redirect | `app/admin/page.tsx` |
 | `/admin/login` | Login form | `AdminLoginPage`, `LoginForm`, `loginAction` |
 | `/admin/posts` | Post list and delete controls | `AdminPostsPage`, `getAdminPosts`, `deletePostAction` |

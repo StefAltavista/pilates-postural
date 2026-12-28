@@ -10,7 +10,7 @@ import { siteConfig } from "@/seo/site.config";
 import { publicNavigation } from "./navigation";
 
 const legalLinks = [
-  { href: "/impressum", label: "Impressum" },
+  { href: "/note-legali", label: "Note Legali" },
   { href: "/privacy-policy", label: "Privacy e dati" },
   { href: "/cookie-policy", label: "Cookie policy" },
 ];
@@ -59,7 +59,8 @@ export function PublicFooter() {
             sx={{
               alignItems: "center",
               justifyContent: "center",
-              pb: { xs: 7, md: 0 },
+              order: { xs: 3, md: 0 },
+              pt: { xs: 7, md: 0 },
               px: { md: 4, lg: 6 },
               textAlign: "center",
             }}

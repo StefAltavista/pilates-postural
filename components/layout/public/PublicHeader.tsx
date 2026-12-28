@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Box from "@mui/material/Box";
-import Collapse from "@mui/material/Collapse";
+import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import { AppContainer } from "@/components/common/AppContainer";
+import { OptimizedImage } from "@/components/common/OptimizedImage";
 import { siteConfig } from "@/seo/site.config";
 import { publicNavigation } from "./navigation";
 
@@ -131,8 +132,8 @@ export function PublicHeader() {
           <IconButton
             aria-controls="mobile-primary-navigation"
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
-            onClick={() => setMenuOpen((open) => !open)}
+            aria-label="Apri menu"
+            onClick={() => setMenuOpen(true)}
             sx={{
               border: 1,
               borderColor: "currentColor",
@@ -166,10 +167,6 @@ export function PublicHeader() {
                   bgcolor: "currentColor",
                   borderRadius: 999,
                   height: 1.5,
-                  transform: menuOpen
-                    ? "translateY(5.5px) rotate(45deg)"
-                    : "none",
-                  transition: "transform 200ms ease",
                   width: "100%",
                 }}
               />
@@ -179,8 +176,6 @@ export function PublicHeader() {
                   bgcolor: "currentColor",
                   borderRadius: 999,
                   height: 1.5,
-                  opacity: menuOpen ? 0 : 1,
-                  transition: "opacity 160ms ease",
                   width: "100%",
                 }}
               />
@@ -190,10 +185,6 @@ export function PublicHeader() {
                   bgcolor: "currentColor",
                   borderRadius: 999,
                   height: 1.5,
-                  transform: menuOpen
-                    ? "translateY(-5.5px) rotate(-45deg)"
-                    : "none",
-                  transition: "transform 200ms ease",
                   width: "100%",
                 }}
               />
@@ -217,36 +208,122 @@ export function PublicHeader() {
         >
           {publicNavigation.map(renderNavigationItem)}
         </Box>
-        <Collapse
-          in={menuOpen}
-          id="mobile-primary-navigation"
-          sx={{ display: { md: "none" } }}
-          timeout={240}
-          unmountOnExit
+      </AppContainer>
+      <Drawer
+        anchor="right"
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        transitionDuration={300}
+        slotProps={{
+          paper: {
+            id: "mobile-primary-navigation",
+            role: "dialog",
+            "aria-modal": true,
+            "aria-label": "Menu di navigazione",
+            onClick: (event: MouseEvent<HTMLDivElement>) => {
+              if (!(event.target as Element).closest("a, button")) setMenuOpen(false);
+            },
+            sx: {
+              bgcolor: "background.paper",
+              color: "surfaceAlt.light",
+              display: "flex",
+              flexDirection: "column",
+              height: "100dvh",
+              maxWidth: "100vw",
+              width: "100vw",
+            },
+          },
+        }}
+      >
+        <IconButton
+          aria-label="Chiudi menu"
+          onClick={() => setMenuOpen(false)}
+          sx={{
+            border: 1,
+            borderColor: "currentColor",
+            color: "surfaceAlt.light",
+            height: 44,
+            position: "absolute",
+            right: { xs: 24, sm: 32 },
+            top: { xs: 24, sm: 32 },
+            width: 44,
+            zIndex: 1,
+          }}
+        >
+          <Box component="span" aria-hidden sx={{ fontSize: "1.5rem", lineHeight: 1 }}>
+            ×
+          </Box>
+        </IconButton>
+        <Box
+          component={Link}
+          href="/"
+          aria-label={`${siteConfig.siteName}, torna alla home`}
+          onClick={() => setMenuOpen(false)}
+          sx={{
+            alignSelf: "center",
+            display: "block",
+            flexShrink: 0,
+            height: 105,
+            mt: 3,
+            position: "relative",
+            width: 150,
+            "&:focus-visible": { outline: "2px solid currentColor", outlineOffset: 5 },
+          }}
+        >
+          <OptimizedImage
+            src="/images/logo_official.png"
+            alt={siteConfig.siteName}
+            fill
+            sizes="150px"
+            style={{ filter: "brightness(0) invert(1)", objectFit: "contain" }}
+          />
+        </Box>
+        <Box
+          component="nav"
+          aria-label="Navigazione principale mobile"
+          sx={{
+            alignItems: "center",
+            display: "flex",
+            flex: 1,
+            justifyContent: "center",
+            minHeight: "max-content",
+            px: 3,
+            pb: 6,
+            pt: 4,
+          }}
         >
           <Box
-            component="nav"
-            aria-label="Navigazione principale mobile"
             sx={{
-              borderTop: 1,
-              borderColor: "rgba(238, 250, 249, 0.24)",
-              color: "surfaceAlt.light",
-              pb: { xs: 1.75, sm: 2 },
-              pt: { xs: 1.25, sm: 1.5 },
+              alignItems: "center",
+              display: "flex",
+              flexDirection: "column",
+              gap: { xs: 3, sm: 3.5 },
+              textAlign: "center",
             }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                gap: { xs: 1, sm: 1.15 },
-                justifyItems: "start",
-              }}
-            >
-              {publicNavigation.map(renderNavigationItem)}
-            </Box>
+            {publicNavigation.map((item) => (
+              <Box
+                component={Link}
+                key={item.href}
+                href={item.href}
+                aria-current={isActiveRoute(item.href, pathname) ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+                sx={{
+                  color: "inherit",
+                  fontSize: { xs: "calc(1.5rem + 2px)", sm: "calc(1.75rem + 2px)" },
+                  lineHeight: 1.2,
+                  textDecoration: "none",
+                  textUnderlineOffset: "0.25em",
+                  "&:hover, &:focus-visible": { textDecoration: "underline" },
+                  "&:focus-visible": { outline: "2px solid currentColor", outlineOffset: 5 },
+                }}
+              >
+                {item.label}
+              </Box>
+            ))}
           </Box>
-        </Collapse>
-      </AppContainer>
+        </Box>
+      </Drawer>
     </Box>
   );
 }

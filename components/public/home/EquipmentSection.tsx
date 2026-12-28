@@ -35,8 +35,8 @@ export function EquipmentSection() {
                 title: "Lezioni di gruppo",
                 subtitle:
                   "Lezioni guidate per migliorare postura, forza e mobilità",
-                buttonLabel: "Prenota",
-                href: "/prenotazioni",
+                buttonLabel: "Calendario",
+                href: "/calendario",
               },
               {
                 title: "Lezioni private",

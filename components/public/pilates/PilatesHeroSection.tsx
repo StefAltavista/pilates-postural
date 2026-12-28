@@ -7,19 +7,19 @@ import { AppSection } from "@/components/common/AppSection";
 import { FadeInOnScroll } from "@/components/common/FadeInOnScroll";
 import { OptimizedImage } from "@/components/common/OptimizedImage";
 
-export function PalestraHeroSection() {
+export function PilatesHeroSection() {
   return (
     <AppSection sx={{ bgcolor: "background.default" }}>
-      <FadeInOnScroll>
-        <AppContainer>
-          <Box
-            sx={{
-              alignItems: "center",
-              display: "grid",
-              gap: { xs: 4, md: 7 },
-              gridTemplateColumns: { md: "minmax(0, 1fr) minmax(0, 1fr)" },
-            }}
-          >
+      <AppContainer>
+        <Box
+          sx={{
+            alignItems: "center",
+            display: "grid",
+            gap: { xs: 4, md: 7 },
+            gridTemplateColumns: { md: "minmax(0, 1fr) minmax(0, 1fr)" },
+          }}
+        >
+          <FadeInOnScroll>
             <Box
               sx={{
                 aspectRatio: { xs: "4 / 3", md: "5 / 6" },
@@ -31,33 +31,35 @@ export function PalestraHeroSection() {
             >
               <OptimizedImage
                 src="/images/home/home2.jpg"
-                alt="Attrezzi Pilates nello studio a Rapallo"
+                alt="Reformer e attrezzi Pilates nello studio a Rapallo"
                 fill
                 priority
                 sizes="(max-width: 900px) 100vw, 45vw"
                 style={{ objectFit: "cover", objectPosition: "center" }}
               />
             </Box>
+          </FadeInOnScroll>
 
+          <FadeInOnScroll delayMs={100}>
             <Stack spacing={{ xs: 2, md: 2.5 }} sx={{ maxWidth: 660 }}>
               <Typography color="primary.main" variant="overline">
-                Lo studio
+                Pilates posturale · Rapallo
               </Typography>
               <Typography component="h1" variant="primaryTitle">
-                Pilates, attrezzi e Gyrotonic per dare forma al movimento.
+                Pilates, un movimento preciso che parte da te.
               </Typography>
               <Typography color="text.secondary" variant="secondarySubtitle">
-                Uno spazio raccolto dove Reformer, Barrel, Cadillac e la
-                macchina Gyrotonic aiutano il corpo a ritrovare forza gentile,
-                mobilità e presenza.
+                A corpo libero o con gli attrezzi, ogni lezione segue il tuo
+                ritmo. Reformer, Cadillac e Barrel aiutano a lavorare su forza,
+                mobilità e consapevolezza del corpo.
               </Typography>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-                <AppButton href="/prenotazioni">Prenota una lezione</AppButton>
-              </Stack>
+              <Box>
+                <AppButton href="/calendario">Consulta il calendario</AppButton>
+              </Box>
             </Stack>
-          </Box>
-        </AppContainer>
-      </FadeInOnScroll>
+          </FadeInOnScroll>
+        </Box>
+      </AppContainer>
     </AppSection>
   );
 }

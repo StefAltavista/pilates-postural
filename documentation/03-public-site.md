@@ -20,7 +20,7 @@ Specific implementation:
   - Renders `components/cookie/CookieBanner.tsx`.
 - `PublicHeader` uses `siteConfig.siteName` from `seo/site.config.ts`.
   - Navigation currently links to `/`, `/featured`, and `/contact`.
-- `PublicFooter` uses `siteConfig.siteName`, current year, and legal links to `/privacy-policy`, `/cookie-policy`, and `/impressum`.
+- `PublicFooter` links to `/privacy-policy`, `/cookie-policy`, and `/note-legali`.
 
 ## Home Page
 

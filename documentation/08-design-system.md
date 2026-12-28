@@ -146,7 +146,7 @@ Specific implementation:
   - Links to home, featured, and contact.
 - `PublicFooter` in `components/layout/public/PublicFooter.tsx`
   - Uses `siteConfig.siteName`.
-  - Links to privacy policy, cookie policy, and impressum.
+  - Links to privacy policy, cookie policy, and Note Legali.
 
 ## Admin Layout Components
 

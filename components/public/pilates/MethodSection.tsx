@@ -1,5 +1,4 @@
 import Box from "@mui/material/Box";
-import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { AppButton } from "@/components/common/AppButton";
@@ -10,7 +9,7 @@ import { OptimizedImage } from "@/components/common/OptimizedImage";
 
 const movementQualities = [
   { machine: "Reformer", quality: "ritmo, precisione, sostegno" },
-  { machine: "Gyrotonic machine", quality: "spirali, respiro, continuità" },
+  { machine: "Cadillac", quality: "allungamento, controllo, fiducia" },
   { machine: "Barrel", quality: "apertura, mobilità, leggerezza" },
 ];
 
@@ -29,26 +28,30 @@ export function MethodSection() {
           <FadeInOnScroll>
             <Stack spacing={{ xs: 2.5, md: 3 }} sx={{ maxWidth: 560 }}>
               <Typography color="surfaceAlt.light" variant="overline">
-                Un unico spazio, tre ritmi
+                Il metodo Pilates
               </Typography>
               <Typography component="h2" variant="sectionTitle">
-                L&apos;attrezzo cambia. L&apos;attenzione al corpo resta.
+                Ogni gesto ha il suo spazio.
               </Typography>
               <Typography color="surfaceAlt.light" variant="secondarySubtitle">
-                La macchina non è il punto di arrivo: è il modo in cui troviamo
-                il movimento più adatto a te, quel giorno.
+                Gli attrezzi sostengono e guidano il movimento. La lezione si
+                adatta a ciò di cui hai bisogno, con attenzione al respiro,
+                all&apos;allineamento e alla qualità di ogni gesto.
               </Typography>
 
               <Stack
-                divider={<Divider flexItem sx={{ borderColor: "rgba(255,255,255,0.28)" }} />}
                 spacing={0}
                 sx={{ borderBlock: "1px solid rgba(255,255,255,0.28)" }}
               >
-                {movementQualities.map((item) => (
+                {movementQualities.map((item, index) => (
                   <Box
                     key={item.machine}
                     sx={{
                       alignItems: { sm: "baseline" },
+                      borderBottom:
+                        index < movementQualities.length - 1
+                          ? "1px solid rgba(255,255,255,0.28)"
+                          : "none",
                       display: "grid",
                       gap: { xs: 0.25, sm: 2 },
                       gridTemplateColumns: { sm: "minmax(150px, 0.8fr) 1.2fr" },
@@ -66,8 +69,8 @@ export function MethodSection() {
               </Stack>
 
               <Box>
-                <AppButton color="inherit" href="/prenotazioni" variant="outlined">
-                  Prova una lezione
+                <AppButton color="inherit" href="/calendario" variant="outlined">
+                  Consulta il calendario
                 </AppButton>
               </Box>
             </Stack>
@@ -84,11 +87,11 @@ export function MethodSection() {
               }}
             >
               <OptimizedImage
-                src="/images/palestra/PHOTO-2026-07-29-17-28-20(2).jpg"
-                alt="La sala attrezzi dello studio tra legno, luce e verde"
+                src="/images/palestra/PHOTO-2026-07-29-17-28-20(4).jpg"
+                alt="Attrezzi Pilates nella sala dello studio tra legno, luce e verde"
                 fill
                 sizes="(max-width: 899px) 100vw, 50vw"
-                style={{ objectFit: "cover", objectPosition: "center" }}
+                style={{ objectFit: "cover", objectPosition: "24% center" }}
               />
             </Box>
           </FadeInOnScroll>

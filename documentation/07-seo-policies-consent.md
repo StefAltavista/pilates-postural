@@ -73,28 +73,18 @@ Specific implementation:
 
 ## Legal Policy Pages
 
-Short description: Legal pages read Markdown files from `public/policies` and
-render a limited Markdown-like subset.
+Short description: Legal text and markup are written directly in each route's
+`page.tsx` file.
 
 Specific implementation:
 
-- Policy files:
-  - `public/policies/privacy-policy.md`
-  - `public/policies/cookie-policy.md`
-  - `public/policies/impressum.md`
-- Loader: `getPolicyContent(fileName)` in `lib/policies/getPolicyContent.ts`.
-  - Reads from `public/policies/[fileName]`.
-  - Allowed file names are typed by `PolicyFile`.
-- Renderer: `PolicyDocument` in `components/public/policies/PolicyDocument.tsx`.
-  - Splits content on blank lines.
-  - Blocks starting with `> ` render as warning alerts.
-  - Blocks starting with `## ` render as section headings.
-  - Blocks made entirely of `- ` lines render as unordered lists.
-  - Other blocks render as text with preserved line breaks.
+- The privacy page includes the complete supplied privacy and cookie policy.
+- The cookie page separately presents the cookie section.
+- `/impressum` redirects to `/note-legali` via `next.config.ts`.
 - Pages:
   - `app/(public)/privacy-policy/page.tsx`
   - `app/(public)/cookie-policy/page.tsx`
-  - `app/(public)/impressum/page.tsx`
+  - `app/(public)/note-legali/page.tsx`
 
 ## Consent Storage
 

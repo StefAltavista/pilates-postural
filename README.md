@@ -51,6 +51,13 @@ If your PostgreSQL server requires a different host, port, or SSL setting, updat
 
 ## Environment Variables
 
+The public Calendario page reads availability from the
+`https://cal.com/stef-ltv/pilates-availabilities` event through the server-side
+`GET /api/calendar` route. Its slots request uses Cal.com's public availability
+response and does not need an API key. `NEXT_PUBLIC_CALCOM_EVENT_URL` is retained
+for the archived Prenotazioni booking page code; it is not used by Calendario.
+The public page shows a call prompt if Cal.com availability cannot be loaded.
+
 Create `.env` from the example:
 
 ```bash

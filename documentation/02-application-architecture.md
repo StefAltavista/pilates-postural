@@ -56,7 +56,6 @@ Specific implementation:
   - `lib/data/posts.ts` and `lib/data/categories.ts` import `server-only` and read from Prisma.
   - `lib/auth/session.ts` imports `server-only`, reads/writes cookies, and redirects unauthenticated users.
   - `lib/media/service.ts` imports `server-only`, uses Sharp and the filesystem.
-  - `lib/policies/getPolicyContent.ts` imports `server-only` and reads files.
 - Server actions:
   - `lib/actions/posts.ts` starts with `"use server"` and handles authenticated post mutations.
   - `lib/actions/categories.ts` starts with `"use server"` and handles authenticated category mutations.

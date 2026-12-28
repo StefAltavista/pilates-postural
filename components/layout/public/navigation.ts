@@ -1,8 +1,9 @@
 export const publicNavigation = [
   { href: "/", label: "Home" },
-  { href: "/palestra", label: "Palestra" },
+  { href: "/pilates", label: "Pilates" },
+  { href: "/gyrotonic-gyrokinesis", label: "Gyrotonic & Gyrokinesis" },
   { href: "/massaggi", label: "Massaggi" },
-  { href: "/prenotazioni", label: "Prenotazioni" },
+  { href: "/calendario", label: "Calendario" },
   { href: "/news", label: "Novità" },
   { href: "/contact", label: "Contatti" },
 ] as const;

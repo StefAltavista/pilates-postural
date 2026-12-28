@@ -29,7 +29,7 @@ export function GuidedMovementSection() {
               </Typography>
 
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-                <AppButton href="/palestra">Scopri la palestra</AppButton>
+                <AppButton href="/pilates">Scopri il Pilates</AppButton>
               </Stack>
             </Stack>
           </Stack>

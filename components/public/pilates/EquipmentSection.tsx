@@ -19,13 +19,13 @@ const equipment = [
   },
   {
     number: "02",
-    title: "Macchina Gyrotonic",
-    quality: "Fluidità e respiro",
+    title: "Cadillac",
+    quality: "Sostegno e ampiezza",
     description:
-      "Pulegge e maniglie disegnano traiettorie circolari, per un movimento continuo che lascia spazio alla colonna.",
-    image: "/images/palestra/3.jpg",
-    imagePosition: "18% 76%",
-    alt: "Gyrotonic machine nella sala attrezzi dello studio",
+      "La struttura con barre e molle offre sostegno e nuove possibilità per allungare, rinforzare e coordinare il corpo.",
+    image: "/images/home/home2.jpg",
+    imagePosition: "78% center",
+    alt: "Cadillac e attrezzi Pilates nella sala dello studio",
   },
   {
     number: "03",
@@ -47,7 +47,7 @@ export function EquipmentSection() {
           <Box
             aria-hidden
             sx={{
-              aspectRatio: "1026 / 713",
+              aspectRatio: "1025 / 713",
               maskImage: "url('/images/teaser1.png')",
               maskPosition: "center",
               maskRepeat: "no-repeat",
@@ -65,7 +65,7 @@ export function EquipmentSection() {
             }}
           >
             <OptimizedImage
-              src="/images/palestra/1.jpg"
+              src="/images/home/home2.jpg"
               alt=""
               fill
               sizes="(max-width: 599px) 80vw, 520px"
@@ -77,14 +77,14 @@ export function EquipmentSection() {
         <FadeInOnScroll>
           <Stack spacing={1.5} sx={{ maxWidth: 760, mb: { xs: 4, md: 6 } }}>
             <Typography color="primary.main" variant="overline">
-              Gli attrezzi della sala
+              Gli attrezzi Pilates
             </Typography>
             <Typography component="h2" variant="sectionTitle">
-              Tre forme, tre sensazioni di movimento.
+              Tre attrezzi, un percorso su misura.
             </Typography>
             <Typography color="text.secondary" variant="secondarySubtitle">
-              Ogni macchina accompagna il corpo in modo diverso. Non serve
-              conoscerle già: basta iniziare a muoversi.
+              Ogni attrezzo accompagna il corpo in modo diverso. Non serve
+              conoscerli già: il lavoro prende forma insieme, un gesto alla volta.
             </Typography>
           </Stack>
         </FadeInOnScroll>
